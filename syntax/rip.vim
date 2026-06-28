@@ -56,7 +56,7 @@ syn keyword ripKeyword      import export from default
 syn keyword ripKeyword      delete typeof instanceof new super
 syn keyword ripKeyword      debugger use own extends
 syn keyword ripKeyword      in of by as
-syn keyword ripKeyword      class def enum interface component render
+syn keyword ripKeyword      class def enum interface type component render
 syn keyword ripKeyword      and or not is isnt
 
 " --- Booleans ---------------------------------------------------------------
@@ -112,9 +112,10 @@ syn match  ripArrow         /[=-]>/
 " Reactive (high priority)
 syn match  ripReactive      /<=>\|:=\|\~=\|\~>\|=!/
 
-" Type annotations (highest operator priority)
-syn match  ripTypeOp        /::=/
-syn match  ripTypeOp        /::\%(=\)\@!/
+" Prototype access: String::trim (since 3.17.3, `::` is prototype access
+" only — `:` is the sole type-annotation operator. Type names after a `:`
+" still highlight via ripType / ripPascalCase below.)
+syn match  ripProtoOp       /::\%(=\)\@!/
 
 " --- Object Keys ------------------------------------------------------------
 
@@ -157,9 +158,10 @@ syn match  ripFuncMethodName /[a-zA-Z_$][a-zA-Z0-9_$]*/         contained
 syn match  ripClassDef      /\<class\s\+\w\+\%(\s\+extends\s\+\w\+\%(\.\w\+\)*\)\?/ contains=ripKeyword,ripClassName
 syn match  ripEnumDef       /\<enum\s\+[A-Z]\w*/                 contains=ripKeyword,ripTypeName
 syn match  ripInterfaceDef  /\<interface\s\+[A-Z]\w*\%(\s\+extends\s\+[A-Z]\w*\)\?/ contains=ripKeyword,ripTypeName
+syn match  ripTypeAliasDef  /\<type\s\+[A-Z]\w*/                 contains=ripKeyword,ripTypeName
 
 syn match  ripClassName     /\%(\<class\s\+\)\@<=\w\+/          contained
-syn match  ripTypeName      /\%(\<\%(enum\|interface\)\s\+\)\@<=[A-Z]\w*/ contained
+syn match  ripTypeName      /\%(\<\%(enum\|interface\|type\)\s\+\)\@<=[A-Z]\w*/ contained
 
 " PascalCase identifiers (type names)
 syn match  ripPascalCase    /\<[A-Z]\w*/
@@ -197,7 +199,7 @@ hi def link ripInstVar        Identifier
 hi def link ripOperator       Operator
 hi def link ripArrow          Operator
 hi def link ripReactive       Special
-hi def link ripTypeOp         Type
+hi def link ripProtoOp        Operator
 
 hi def link ripObjKey         Identifier
 hi def link ripFuncCall       Function

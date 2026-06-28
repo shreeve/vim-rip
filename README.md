@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/shreeve/rip-lang/main/docs/rip.png" style="width:50px" /> <br>
+<img src="https://raw.githubusercontent.com/shreeve/rip-lang/main/docs/assets/rip.png" style="width:50px" /> <br>
 
 # Rip Vim - vim-rip
 
@@ -16,7 +16,7 @@ Full-featured Vim plugin for the [Rip](https://github.com/shreeve/rip-lang) prog
 - **Function definitions** — `def name`, `name = ->`, and `name: ->`
 - **Class / enum / interface** — name and extends capture
 - **Reactive operators** — `:=`, `~=`, `~>`, `<=>`, `=!`
-- **Type annotations** — `::` and `::=`
+- **Type annotations** — single-colon `name: Type` and `type Name =` (`::` is prototype access, e.g. `String::trim`)
 - **Regular expressions** — `/regex/` and `///heregex///` with interpolation
 - **Auto-indentation** — indent/dedent for offside-rule blocks
 - **Filetype settings** — 2-space soft tabs, fold-by-indent, `gf` navigation
